@@ -44,7 +44,7 @@ public class ScooterOrderTest extends BaseTest {
         static @NotNull Stream<Arguments> provideTestData(){
         return Stream.of(
                 Arguments.of("Дина","Потанай", "ул. Тверская, 2", "Пушкинская", "+70000000000", "23.01.2026", "5", "grey", "позвонить за час"),
-                Arguments.of("Леонардо","Дикаприо", "ул. Щипок, дом 7", "Воробьевы горы", "+79999999999", "30.01.2026", "1", "black", "не звонить")
+                Arguments.of("Леонардо","Дикаприо", "ул. Щипок, дом 7", "Воробьёвы горы", "+79999999999", "30.01.2026", "1", "black", "не звонить")
         );
     }
 

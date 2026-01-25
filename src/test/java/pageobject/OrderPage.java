@@ -25,11 +25,11 @@ public class OrderPage {
     private By datePicker = By.className("react-datepicker__month-container"); // выпадающий календарь
     private By periodField = By.xpath (".//div[@class = 'Dropdown-root']"); // поле ввода периодааренды
     private By periodDropdown = By.xpath (".//div[contains(@class, 'Dropdown-menu')]"); // выпадающий список с выбором количества дней аренды
-    private By colourBlackСheckbox = By.xpath (".//input[@id = 'black']"); // цвет самоката "черный жемчуг"
-    private By colourGreyСheckbox = By.xpath (".//input[@id = 'grey']"); // цвет самоката "серая безысходность"
+    private By colourBlackCheckbox = By.xpath (".//input[@id = 'black']"); // цвет самоката "черный жемчуг"
+    private By colourGreyCheckbox = By.xpath (".//input[@id = 'grey']"); // цвет самоката "серая безысходность"
     private By commentField = By.xpath (".//input[@placeholder = 'Комментарий для курьера']"); //поле ввода комментария для курьера
     private By orderMiddleButton = By.xpath (".//button[contains(@class, 'Middle__1CSJM') and contains(text(), 'Заказать')]"); // нижняя кнопка для заказа под полями ввода
-    private By yesButton = By.xpath(".//button[contains(@class, 'Middle__1CSJM') and text()='Да']"); // кнопка для подтверждения заказа
+    private By yesButton = By.xpath(".//button[contains(@class, 'Button_Middle__1CSJM') and text()='Да']"); // кнопка для подтверждения заказа
     private By orderConfirmationModal = By.xpath(".//button[contains(@class, 'Button_Middle__1CSJM') and text() = 'Посмотреть статус']"); // окно, подтверждающее оформление заказа
 
     public OrderPage(WebDriver driver) {
@@ -83,7 +83,7 @@ public class OrderPage {
         driver.findElement(nextButton).click();
     }
 
-    public void selectDeliveryDate(String date) {
+    public void selectDeliveryDate(String deliveryDate) {
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         wait.until(ExpectedConditions.visibilityOfElementLocated(deliveryDateField));
         driver.findElement(deliveryDateField).click();
@@ -103,9 +103,9 @@ public class OrderPage {
     public void selectColor(@NotNull String color) {
         String colorLowerCase = color.toLowerCase();
         if (colorLowerCase.equals("чёрный жемчуг")) {
-            wait.until(ExpectedConditions.elementToBeClickable(colourBlackСheckbox)).click();
+            wait.until(ExpectedConditions.elementToBeClickable(colourBlackCheckbox)).click();
         } else if (colorLowerCase.equals("серая безысходность")) {
-            wait.until(ExpectedConditions.elementToBeClickable(colourGreyСheckbox)).click();
+            wait.until(ExpectedConditions.elementToBeClickable(colourGreyCheckbox)).click();
         }
     }
 

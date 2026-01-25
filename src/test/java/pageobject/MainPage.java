@@ -7,6 +7,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.util.concurrent.TimeUnit;
+
 import static java.time.Duration.ofSeconds;
 
 public class MainPage {
@@ -14,7 +16,7 @@ public class MainPage {
     private WebDriver driver;
     public static final String MAIN_PAGE_QA_SCOOTER_URL = "https://qa-scooter.praktikum-services.ru/";
     private By buttonOrderHeader = By.xpath(".//div[@class='Header_Nav__AGCXC']//button[text()='Заказать']"); // кнопка "Заказать" в хедере
-    private By buttonOrderMiddle = By.xpath(".//button[contains(@class, 'Button_Middle__1CSJM')]"); // кнопка "Заказать" в середине страницы
+    private By buttonOrderMiddle = By.xpath("(//button[contains(@class,'Button_Button__ra12g')])[3]"); // кнопка "Заказать" в середине страницы
     private By cookieButtonClose = By.className("App_CookieButton__3cvqF"); // кнопка,закрывающая куки
     public static final String HOME_FAQ_QUESTION = ".//div[contains(@id, 'accordion__heading') and contains(text(), '%s')]";
     public static final String HOME_FAQ_ANSWER = ".//div[contains(@class, 'accordion__panel')]/p[contains(text(), '%s')]";
@@ -77,6 +79,8 @@ public class MainPage {
     public void buttonOrderMiddleClick(){
         WebElement orderMiddle = driver.findElement(buttonOrderMiddle);
         ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", orderMiddle);
+        WebDriverWait wait = new WebDriverWait(driver, ofSeconds(10));
+        wait.until(ExpectedConditions.elementToBeClickable(buttonOrderMiddle)).click();
 
     }
 
